@@ -1,0 +1,26 @@
+#virtual enviorment
+venv/
+.venv/
+
+#Secrets
+.env
+
+#python cache
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+#jupyter
+.ipynb_checkpoints/
+
+# Model weights and checkpoints
+artifacts/
+checkpoints/
+*.safetensors
+*.bin
+*.gguf
+
+# Training logs and caches
+wandb/
+.cache/
+

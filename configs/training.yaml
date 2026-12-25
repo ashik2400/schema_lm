@@ -1,0 +1,58 @@
+
+seed: 42
+
+model:
+  id: Qwen/Qwen3-1.7B
+  load_in_4bit: true
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: float16
+  enable_thinking: false
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+training:
+  epochs: 1
+  max_length: 1024
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8
+  gradient_checkpointing: true
+  learning_rate: 0.0002
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  fp16: true
+  bf16: false
+  completion_only_loss: true
+  optim: paged_adamw_8bit
+  logging_steps: 10
+  eval_steps: 100
+  save_steps: 100
+  save_total_limit: 2
+  packing: false
+
+inference:
+  do_sample: false
+  max_new_tokens: 512
+
+paths:
+  train: data/processed/train_sft.jsonl
+  validation: data/processed/validation_sft.jsonl
+  test: data/processed/test.jsonl
+  ood_test: data/processed/ood_test.jsonl
+  output_dir: artifacts/checkpoints
+  adapter_dir: artifacts/schemalm-adapter
+  results_dir: results
