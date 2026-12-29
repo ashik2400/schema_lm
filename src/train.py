@@ -343,6 +343,25 @@ def train(
 
     t = config.training
 
+    effective_batch_size = (
+        t.per_device_train_batch_size
+        * t.gradient_accumulation_steps
+    )
+
+    total_steps = (
+        5 if smoke else
+        math.ceil(
+            len(train_dataset) / effective_batch_size
+        ) * t.epochs
+    )
+
+    warmup_steps = math.ceil(
+        total_steps * t.warmup_ratio
+    )
+
+    print("Total training steps:", total_steps)
+    print("Warmup steps:", warmup_steps)
+
     # Stop immediately if non-finite values are logged.
     class FiniteLossCallback(TrainerCallback):
 
@@ -382,7 +401,7 @@ def train(
 
         learning_rate=t.learning_rate,
         lr_scheduler_type=t.lr_scheduler_type,
-        warmup_ratio=t.warmup_ratio,
+        warmup_steps=warmup_steps,
 
         fp16=t.fp16,
         bf16=t.bf16,
