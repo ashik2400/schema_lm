@@ -1,0 +1,11 @@
+{
+  "model_variant": "baseline",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "config_hash": "0c23a232dd1f38ee8825eaa2c212d44834d5f3f206981d9d0651a34dc82b7fb1",
+  "adapter_path": null,
+  "limit": null,
+  "dataset_hashes": {
+    "test": "9a8192f90527ffd82de051542afff562c6b92f9cc184bca9a4c9d14fdf1251ef",
+    "ood_test": "b5b864fac3e2553c10f652a4979d079129c9d8d507553f407059a2907727de89"
+  }
+}
