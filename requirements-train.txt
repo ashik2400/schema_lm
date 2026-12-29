@@ -1,0 +1,8 @@
+-r requirements.txt
+
+transformers
+peft
+trl
+accelerate
+bitsandbytes
+safetensors

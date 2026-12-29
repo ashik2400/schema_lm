@@ -24,3 +24,6 @@ checkpoints/
 wandb/
 .cache/
 
+# Generated datasets
+data/raw/*.jsonl
+data/processed/*.jsonl
